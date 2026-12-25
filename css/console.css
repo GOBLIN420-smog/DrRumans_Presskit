@@ -1,0 +1,167 @@
+/* Scocca, ombre di contatto, dischi, LED, tasti e slider fisici. Le misure cqw dipendono dalla larghezza della console. */
+
+#booth,
+#reflection {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: fill;
+    pointer-events: none;
+}
+#booth {
+    background: #121212 url(../media/background.webp?v=5) center/cover no-repeat;
+    filter: none;
+}
+#reflection {
+    mix-blend-mode: screen;
+    opacity: 0.36;
+}
+#rig {
+    position: absolute;
+    width: min(87vw, 185dvh);
+    aspect-ratio: 2/1;
+    container-type: inline-size;
+    touch-action: pinch-zoom;
+    top: 51%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+#frame,
+.rim {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+#frame {
+    filter: drop-shadow(0.15cqw 0.38cqw 0.16cqw #000c)
+        drop-shadow(0.45cqw 0.75cqw 0.63cqw #0009);
+}
+.rim {
+    background: linear-gradient(
+        112deg,
+        #4c63ff50,
+        transparent 23%,
+        transparent 77%,
+        #ff401e34
+    );
+    mask: var(--mask) center/100% 100% no-repeat;
+    mix-blend-mode: screen;
+}
+.key,
+.jog,
+.slider,
+.led,
+.screen {
+    position: absolute;
+}
+.key {
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    border-radius: 20%;
+    z-index: 3;
+}
+.face {
+    display: block;
+    position: relative;
+    pointer-events: none;
+    filter: drop-shadow(-0.025cqw -0.035cqw 0.02cqw #fff2)
+        drop-shadow(0.1cqw 0.16cqw 0.08cqw #000d);
+    transition:
+        transform 90ms,
+        filter 100ms;
+}
+.face img,
+.jog img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.key.lit .face,
+.key:active .face {
+    transform: translateY(0.12cqw) scale(0.96);
+    filter: brightness(1.48) drop-shadow(0 0 0.45cqw #ffb82b);
+}
+.key.on .face {
+    filter: brightness(1.32) drop-shadow(0 0 0.55cqw #ff4d00);
+}
+.key.on.lit .face,
+.key.on:active .face {
+    filter: brightness(1.75) drop-shadow(0 0 0.65cqw #ff7512);
+}
+@media (hover: hover) {
+    .key:hover .face {
+        filter: brightness(1.25) drop-shadow(0 0 0.25cqw #ffb05d99);
+    }
+    .bar button:hover,
+    .mode:hover {
+        background: #373737;
+    }
+    .jog:hover,
+    .slider:hover img {
+        filter: brightness(1.12);
+    }
+}
+.jog {
+    border-radius: 50%;
+    touch-action: none;
+    cursor: grab;
+    filter: drop-shadow(0.12cqw 0.22cqw 0.12cqw #000a);
+}
+.jog img {
+    will-change: transform;
+}
+.jog.held,
+.slider.held img {
+    cursor: grabbing;
+    filter: brightness(1.25) drop-shadow(0 0 0.48cqw #ffc36c);
+}
+.slider {
+    height: 3.85cqw;
+    touch-action: none;
+    cursor: pointer;
+    z-index: 2;
+}
+.slider img {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(-0.035cqw -0.035cqw 0.03cqw #fff4)
+        drop-shadow(0.18cqw 0.22cqw 0.11cqw #000d);
+    cursor: grab;
+}
+.led {
+    border-radius: 100%;
+    background: radial-gradient(
+        circle at 37% 30%,
+        #ffdf95 2%,
+        #aa561c 25%,
+        #542311 60%,
+        #170d09 76%
+    );
+    box-shadow: inset 0 0 0.14cqw #000;
+}
+.led.on {
+    background: radial-gradient(circle at 40% 42%, white, #fff794 35%, #ff9b08 72%, #991a00);
+    box-shadow:
+        0 0 0.6cqw #ff881c,
+        0 0 1.3cqw #ff5e06;
+}
+.face .control-glyph {
+    inset: 50% auto auto 50%;
+    width: 43%;
+    height: 52%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    filter: none;
+}
+.face .control-glyph.play-ink {
+    filter: invert(0.85) sepia(0.35);
+    width: 38%;
+    height: 55%;
+}

@@ -1,0 +1,192 @@
+/* Striscia delle foto, frecce e visualizzatore a schermo grande. */
+
+.mode {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    gap: 0.1cqw;
+    padding: 0.26cqw 0.08cqw;
+    font-size: 0.96cqw;
+}
+.mode canvas {
+    width: 6.4cqw;
+    height: 1.9cqw;
+}
+.mode span {
+    padding: 0.04cqw 0.4cqw;
+}
+.mode[aria-pressed='true'] span {
+    background: #eee;
+    color: #080808;
+}
+#styles {
+    display: flex;
+    align-items: stretch;
+    touch-action: pan-y;
+    overflow: hidden;
+    padding: 0.15cqw;
+    gap: 0.12cqw;
+}
+#photoStrip {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 0.13cqw;
+    overflow: hidden;
+    touch-action: none;
+}
+.photo-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid #333;
+    opacity: 0.62;
+    touch-action: none;
+}
+.photo-item.current {
+    border: 1px solid #e8dfd3;
+    opacity: 1;
+}
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+    object-position: center 45%;
+}
+.photo-num {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    color: white;
+    background: #060606ce;
+    font-size: 0.66cqw;
+    padding: 0.08cqw 0.16cqw;
+    line-height: 1.1;
+}
+.gallery-arrow {
+    flex: 0 0 1.2cqw;
+    display: grid;
+    place-items: center;
+    background: #121212;
+    color: #e5e5e5;
+    line-height: 1;
+    font-size: 1.4cqw;
+    font-weight: bold;
+}
+.gallery-arrow:active {
+    background: #555;
+}
+#photoViewer {
+    position: fixed;
+    inset: 0;
+    width: min(94vw, 1050px);
+    height: min(90dvh, 780px);
+    max-width: 100%;
+    max-height: 100%;
+    border: 1px solid #60554b;
+    border-radius: 9px;
+    padding: 8px;
+    background: #0e0d0e;
+    color: #eee;
+    box-shadow: 0 12px 50px #000b;
+    overflow: hidden;
+}
+#photoViewer:not([open]) {
+    display: none;
+}
+#photoViewer::backdrop {
+    background: #080708e6;
+    backdrop-filter: blur(4px);
+}
+#viewerHead {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+#closePhoto,
+#largePrev,
+#largeNext {
+    display: grid;
+    place-items: center;
+    background: #201e1e;
+    border: 1px solid #7773;
+    border-radius: 6px;
+    color: #eee;
+    width: 44px;
+    height: 44px;
+    font: 30px/1 monospace;
+    flex-shrink: 0;
+}
+#largePhotoStage {
+    height: calc(100% - 44px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    touch-action: none;
+    overflow: hidden;
+}
+#largePhoto {
+    min-width: 0;
+    max-width: calc(100% - 104px);
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+#largePrev:active,
+#largeNext:active,
+#closePhoto:active {
+    background: #555;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+    #photoViewer {
+        height: 94dvh;
+        padding: 5px;
+    }
+    #viewerHead {
+        height: 34px;
+    }
+    #closePhoto {
+        height: 34px;
+        width: 40px;
+    }
+    #largePhotoStage {
+        height: calc(100% - 34px);
+    }
+}
+.gallery-arrow .ui-glyph {
+    width: 75%;
+    height: 70%;
+}
+#photoStrip .photo-expand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.1cqw;
+    height: 1.1cqw;
+    object-fit: contain;
+    object-position: center;
+    background: #0009;
+    border-radius: 2px;
+    padding: 0.13cqw;
+    opacity: 0;
+}
+#photoStrip .current:hover .photo-expand,
+#photoStrip .current:focus-visible .photo-expand {
+    opacity: 1;
+}
+#styles.fitted-screen {
+    padding: 0.4cqw 0.34cqw 0.37cqw;
+    gap: 0.12cqw;
+}

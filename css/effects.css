@@ -1,0 +1,57 @@
+/* Livelli grafici superiori: texture RGB animata (29) e grana del PSD (30). */
+
+#foregroundGrain,
+#filmNoise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 29;
+}
+#foregroundGrain {
+    background: url(../media/foreground-grain.webp?v=5) center/cover no-repeat;
+    z-index: 30;
+}
+#filmNoise {
+    background: url(../art/film-grain.png) 0 0/192px 192px repeat;
+    opacity: 0.105;
+    mix-blend-mode: screen;
+    animation: film-grain 0.8s steps(1, end) infinite;
+}
+@keyframes film-grain {
+    0% {
+        background-position: 0 0;
+    }
+    12.5% {
+        background-position: 41px -79px;
+    }
+    25% {
+        background-position: -93px 28px;
+    }
+    37.5% {
+        background-position: 74px 113px;
+    }
+    50% {
+        background-position: -36px -42px;
+    }
+    62.5% {
+        background-position: 109px 9px;
+    }
+    75% {
+        background-position: -129px 85px;
+    }
+    87.5% {
+        background-position: 52px -137px;
+    }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+    #foregroundGrain {
+        background-size: cover;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #filmNoise {
+        animation: none;
+        opacity: 0.065;
+    }
+}

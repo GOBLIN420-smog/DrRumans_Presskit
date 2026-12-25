@@ -1,0 +1,17 @@
+# File locali di Windows e degli editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.log
+
+# File di lavoro: non pubblicare sorgenti PSD, credenziali o esportazioni
+*.psd
+*.blend
+*.blend1
+*.zip
+.env
+.env.*
+*.pem
+*.key
+node_modules/

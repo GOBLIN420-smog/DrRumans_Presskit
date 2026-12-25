@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width,initial-scale=1,viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#171515" />
+        <title>Dr. Rumans — Afterhours</title>
+        <link rel="icon" href="icon.png" />
+        <link rel="apple-touch-icon" href="icon.png" />
+        <link rel="manifest" href="manifest.webmanifest" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Dr. Rumans" />
+
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/console.css" />
+        <link rel="stylesheet" href="css/displays.css" />
+        <link rel="stylesheet" href="css/gallery.css" />
+        <link rel="stylesheet" href="css/effects.css" />
+        <link rel="stylesheet" href="css/responsive.css" />
+        <link rel="stylesheet" href="css/menu.css" />
+    </head>
+    <body>
+        <main>
+            <!-- Il tavolo e le due grane sono livelli decorativi indipendenti. -->
+            <div id="booth" aria-hidden="true"></div>
+            <div id="filmNoise" aria-hidden="true"></div>
+            <div id="foregroundGrain" aria-hidden="true"></div>
+            <!-- La scocca e tutti i controlli si ridimensionano insieme. -->
+            <section id="rig" aria-label="Console Dr. Rumans">
+                <img id="frame" alt="" src="art/frame.png?v=5" />
+
+                <!-- Display centrale: video reale; il contenuto viene aggiornato da JavaScript. -->
+                <div class="screen" id="term">
+                    <div class="bar">
+                        <span class="tab"><i>&gt;_</i> RUMANS // VIDEO</span>
+                        <button
+                            id="sound"
+                            title="Disattiva audio (M)"
+                            aria-label="Disattiva audio"
+                            aria-pressed="false"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 9H7L12 5V19L7 15H3Z" />
+                                <path id="soundicon" d="M16 10L21 15M21 10L16 15" />
+                            </svg>
+                        </button>
+                        <button
+                            id="expand"
+                            title="Schermo intero (F)"
+                            aria-label="Schermo intero"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="videoStage">
+                        <video
+                            id="vis"
+                            playsinline
+                            webkit-playsinline
+                            preload="metadata"
+                            aria-label="Filmato Dr. Rumans"
+                        ></video
+                        ><button
+                            id="videoTap"
+                            aria-label="Riproduci o metti in pausa il video"
+                        >
+                            <span id="videoHint"
+                                >&gt; LOAD VIDEO&nbsp; <span class="blink"></span
+                            ></span>
+                        </button>
+                    </div>
+                    <div id="status" class="flex"></div>
+                </div>
+                <!-- Miniature e galleria fotografica. -->
+                <div class="screen" id="styles" aria-label="Galleria fotografica">
+                    <button
+                        id="photoPrev"
+                        type="button"
+                        class="gallery-arrow"
+                        aria-label="Foto precedente"
+                    >
+                        ‹
+                    </button>
+                    <div id="photoStrip"></div>
+                    <button
+                        id="photoNext"
+                        type="button"
+                        class="gallery-arrow"
+                        aria-label="Foto successiva"
+                    >
+                        ›
+                    </button>
+                </div>
+            </section>
+            <nav id="nav" aria-label="Inquadratura">
+                <button data-p="0">Deck A</button><button data-p="1">Media</button
+                ><button data-p="2">Deck B</button><button data-p="3">Tutto</button
+                ><button id="audioNav" aria-label="Audio" aria-pressed="false"></button>
+            </nav>
+            <!-- Menu generale, sovrapposto anche alla grana. -->
+            <div id="siteNav">
+                <button
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Apri menu"
+                    aria-expanded="false"
+                    aria-controls="siteMenu"
+                >
+                    <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span
+                    ><img src="art/icons/CLOSE.png" alt="" class="menu-close-glyph light" />
+                </button>
+                <nav id="siteMenu" aria-label="Menu generale" hidden>
+                    <button type="button" id="menuInfo" class="menu-item" aria-label="Info">
+                        <img class="light" src="art/icons/INFO.png" alt="" /><span>Info</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="menuBooking"
+                        class="menu-item"
+                        aria-label="Booking"
+                    >
+                        <img class="light" src="art/icons/BOOKING.png" alt="" /><span
+                            >Booking</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        id="menuDownload"
+                        class="menu-item"
+                        aria-label="Download presskit"
+                    >
+                        <img class="light" src="art/icons/DOWNLOAD_PRESSKIT.png" alt="" /><span
+                            >Download presskit</span
+                        >
+                    </button>
+                    <a
+                        class="menu-item"
+                        href="https://www.instagram.com/dr.rumans/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        ><img class="light" src="art/icons/INSTAGRAM.png" alt="" /><span
+                            >Instagram</span
+                        ></a
+                    >
+                    <a
+                        class="menu-item"
+                        href="https://soundcloud.com/trapianto?utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="SoundCloud"
+                        ><img class="light" src="art/icons/SOUNDCLOUD.png" alt="" /><span
+                            >SoundCloud</span
+                        ></a
+                    >
+                    <button
+                        type="button"
+                        id="menuYouTube"
+                        class="menu-item"
+                        aria-label="YouTube"
+                    >
+                        <img class="light" src="art/icons/YOUTUBE.png" alt="" /><span
+                            >YouTube</span
+                        >
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button
+                        type="button"
+                        id="menuSound"
+                        class="menu-item dynamic-label"
+                        aria-label="Audio"
+                    ></button>
+                    <button
+                        type="button"
+                        id="mobileExpand"
+                        class="menu-item dynamic-label"
+                        aria-label="Schermo intero"
+                    ></button>
+                </nav>
+            </div>
+            <dialog id="menuDialog" aria-labelledby="menuDialogTitle">
+                <header>
+                    <h2 id="menuDialogTitle"></h2>
+                    <button id="menuDialogClose" type="button" aria-label="Chiudi">
+                        <img class="light" src="art/icons/CLOSE.png" alt="" />
+                    </button>
+                </header>
+                <div id="menuDialogBody"></div>
+            </dialog>
+
+            <!-- Avviso per l’orientamento del telefono. -->
+            <section
+                id="rotateNotice"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="rotateTitle"
+                hidden
+            >
+                <div class="rotation-icon" aria-hidden="true">
+                    <div class="phone-outline"><span></span></div>
+                </div>
+                <h1 id="rotateTitle">Ruota lo schermo</h1>
+                <p>Tieni il telefono in orizzontale per usare l'intera console.</p>
+                <button id="continuePortrait" type="button">Continua in verticale</button>
+            </section>
+            <dialog id="fullscreenHelp" aria-labelledby="fullscreenTitle">
+                <h2 id="fullscreenTitle">Schermo intero</h2>
+                <p id="fullscreenMessage">
+                    Il browser non consente di attivare direttamente lo schermo intero.
+                </p>
+                <ol id="fullscreenSteps"></ol>
+                <button id="closeFullscreenHelp" type="button">Ho capito</button>
+            </dialog>
+            <dialog id="photoViewer" aria-label="Visualizzatore fotografico">
+                <div id="viewerHead">
+                    <span id="viewerCount"></span
+                    ><button id="closePhoto" aria-label="Chiudi foto">×</button>
+                </div>
+                <div id="largePhotoStage">
+                    <button id="largePrev" aria-label="Foto precedente">‹</button
+                    ><img id="largePhoto" alt="Foto di Dr. Rumans" /><button
+                        id="largeNext"
+                        aria-label="Foto successiva"
+                    >
+                        ›
+                    </button>
+                </div>
+            </dialog>
+        </main>
+
+        <script type="module" src="js/main.js"></script>
+    </body>
+</html>

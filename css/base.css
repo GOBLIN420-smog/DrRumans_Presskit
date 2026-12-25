@@ -1,0 +1,67 @@
+/* Stili comuni: pagina, caratteri, pulsanti e accessibilità. */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+body {
+    margin: 0;
+    color: #f5f5f5;
+    background: #09090b;
+    overflow: hidden;
+    font-family: Consolas, 'Courier New', monospace;
+}
+main {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    overflow: clip;
+    isolation: isolate;
+}
+button,
+.slider,
+.jog {
+    border: 0;
+    background: none;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    touch-action: manipulation;
+    outline-offset: 2px;
+}
+button:focus-visible,
+.slider:focus-visible,
+.jog:focus-visible {
+    outline: 2px solid #fff;
+}
+img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+svg {
+    width: 1.07cqw;
+    height: 1.07cqw;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+[hidden] {
+    display: none !important;
+}
+.ui-glyph {
+    display: block;
+    width: 60%;
+    height: 65%;
+    object-fit: contain;
+    pointer-events: none;
+}
+.light {
+    filter: invert(1);
+}

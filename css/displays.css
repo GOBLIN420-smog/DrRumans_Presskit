@@ -1,0 +1,194 @@
+/* Display laterali, forma dei vetri, terminale e video. Il ritaglio esatto è definito in config/layout.js. */
+
+.screen {
+    background: #090909;
+    border-radius: 0.45cqw;
+    overflow: hidden;
+    line-height: 1.04;
+    font-size: 1.07cqw;
+    box-shadow:
+        inset 0 0.11cqw 0.35cqw #000,
+        0 0.07cqw 0.16cqw #000d;
+}
+.side {
+    padding: 0.32cqw 0.5cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 1.02cqw;
+}
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+}
+.side canvas {
+    width: 47%;
+    height: 1.07cqw;
+    display: block;
+}
+.blink {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.87em;
+    vertical-align: -0.08em;
+    background: white;
+    animation: blink 1.2s step-end infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+.bar {
+    height: 1.75cqw;
+    padding: 0 0.24cqw;
+    display: flex;
+    align-items: end;
+    background: #2c2c2c;
+    font:
+        0.83cqw 'Segoe UI',
+        sans-serif;
+}
+.tab {
+    display: flex;
+    align-items: center;
+    background: #090909;
+    border-radius: 0.38cqw 0.38cqw 0 0;
+    height: 1.56cqw;
+    padding: 0 0.57cqw;
+    gap: 0.45cqw;
+    margin-right: auto;
+}
+.tab i {
+    display: inline-block;
+    font: bold 0.85cqw monospace;
+    letter-spacing: -0.08em;
+    transform: skew(-12deg);
+}
+.bar button {
+    display: grid;
+    place-items: center;
+    width: 2.48cqw;
+    height: 1.75cqw;
+}
+#term {
+    display: flex;
+    flex-direction: column;
+}
+.line {
+    padding: 0.29cqw 0.58cqw 0;
+    font-size: 1.07cqw;
+}
+#videoStage {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    background: #080808;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+#vis {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    position: absolute;
+    inset: 0;
+}
+#videoTap {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    background: transparent;
+}
+#videoHint {
+    padding: 0.32cqw 0.5cqw;
+    background: #080808c7;
+    color: #fff;
+    font-size: 0.92cqw;
+    text-shadow: 0 0 0.12cqw #aaa;
+    pointer-events: none;
+    border: 1px solid #fff3;
+}
+#videoTap[data-playing='true'] #videoHint {
+    display: none;
+}
+#status {
+    padding: 0.14cqw 0.45cqw 0.25cqw;
+    font-size: 0.82cqw;
+    line-height: 1.15;
+    min-height: 1.35cqw;
+    gap: 0.45cqw;
+    white-space: nowrap;
+    overflow: hidden;
+}
+#status span:first-child,
+.side .flex span:first-child {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#status span:last-child {
+    flex-shrink: 0;
+}
+.side .flex {
+    gap: 0.15cqw;
+}
+.side .flex span:last-child {
+    flex-shrink: 0;
+}
+.bar .ui-glyph {
+    width: 1.02cqw;
+    height: 1cqw;
+}
+.fitted-screen {
+    border-radius: 0;
+    background: #080808;
+    box-shadow: none;
+    padding: 0;
+    isolation: isolate;
+}
+#term.fitted-screen {
+    padding: 0.32cqw 0.38cqw 0.25cqw;
+    gap: 0;
+    box-shadow: inset 0 0 0.3cqw #000;
+    background: #080808;
+}
+#term .bar {
+    flex-shrink: 0;
+    height: 1.75cqw;
+    padding: 0 0.24cqw;
+    background: #111;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+#term .tab {
+    height: 1.52cqw;
+    background: transparent;
+    border-radius: 0;
+    padding: 0 0.3cqw;
+    color: #e8e8e8;
+}
+#term .bar button {
+    height: 1.65cqw;
+}
+#term #status {
+    padding: 0.14cqw 0.16cqw 0.14cqw;
+    flex-shrink: 0;
+}
+#term #videoStage {
+    background: #080808;
+}
+.side.fitted-screen {
+    padding: 0.53cqw 0.77cqw 0.42cqw;
+    justify-content: space-between;
+    font-size: 1.02cqw;
+}

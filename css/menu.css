@@ -1,0 +1,298 @@
+/* Menu generale e dialoghi. z-index 40: sopra tutte le grane. */
+
+#siteNav {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    max-width: calc(100vw - 24px);
+}
+#menuToggle {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: #27221de8;
+    border: 1px solid #b1a28e99;
+    border-radius: 7px;
+    color: #e5ddcd;
+    box-shadow: 0 3px 12px #000a;
+    touch-action: manipulation;
+}
+#menuToggle .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 28px;
+    filter: drop-shadow(0 1px 0 #000);
+}
+.hamburger i {
+    width: 23px;
+    height: 2px;
+    background: #e6ded0;
+    border-radius: 70% 22% 45% 28%;
+    display: block;
+    transform: rotate(-2deg);
+}
+.hamburger i:nth-child(2) {
+    width: 25px;
+    transform: rotate(1.5deg);
+}
+.hamburger i:nth-child(3) {
+    width: 22px;
+    transform: rotate(-1deg);
+}
+.menu-close-glyph {
+    display: none;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+#menuToggle[aria-expanded='true'] .hamburger {
+    display: none;
+}
+#menuToggle[aria-expanded='true'] .menu-close-glyph {
+    display: block;
+}
+#siteMenu {
+    width: min(252px, calc(100vw - 24px));
+    max-height: calc(
+        100dvh - max(10px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)) -
+            55px
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #191615f8;
+    border: 1px solid #99836b99;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px #000c;
+    display: flex;
+    flex-direction: column;
+    padding: 7px;
+    gap: 2px;
+    scrollbar-color: #716358 #171515;
+    scrollbar-width: thin;
+}
+#siteMenu .menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 8px 11px;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: #eee9df;
+    text-decoration: none;
+    font:
+        14px/1.2 Consolas,
+        'Courier New',
+        monospace;
+    box-shadow: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: manipulation;
+}
+#siteMenu #mobileExpand {
+    inset: auto;
+    z-index: auto;
+}
+#siteMenu .menu-item[hidden] {
+    display: none !important;
+}
+#siteMenu .menu-item img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    flex-shrink: 0;
+    filter: invert(1);
+    opacity: 0.92;
+}
+#siteMenu .menu-item:focus-visible,
+#siteMenu .menu-item:hover,
+#siteMenu .menu-item:active {
+    background: #3d3227;
+    outline-offset: -2px;
+    color: #fff;
+}
+#siteMenu .menu-item:focus-visible {
+    outline: 2px solid #d5b17d;
+}
+#siteMenu .menu-item:active img {
+    transform: scale(0.91);
+}
+#siteMenu .dynamic-label::after {
+    content: attr(aria-label);
+}
+.menu-divider {
+    margin: 4px 8px;
+    height: 1px;
+    flex-shrink: 0;
+    background: #98816d55;
+}
+main:has(#rotateNotice:not([hidden])) #siteNav {
+    display: none;
+}
+#menuDialog {
+    width: min(420px, calc(100vw - 30px));
+    max-height: calc(100dvh - 26px);
+    padding: 16px;
+    background: #151312;
+    color: #f1ece2;
+    border: 1px solid #9a806699;
+    border-radius: 9px;
+    box-shadow: 0 14px 45px #000b;
+    font:
+        14px/1.5 Consolas,
+        'Courier New',
+        monospace;
+    overflow: auto;
+    user-select: text;
+    -webkit-user-select: text;
+}
+#menuDialog::backdrop {
+    background: #080706b5;
+    backdrop-filter: blur(4px);
+}
+#menuDialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #99836b55;
+}
+#menuDialog h2 {
+    margin: 0;
+    font:
+        600 19px/1.2 Consolas,
+        'Courier New',
+        monospace;
+}
+#menuDialogClose {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: #23201d;
+}
+#menuDialogClose img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+#menuDialogBody p {
+    margin: 14px 0;
+    color: #e0d9ce;
+}
+#menuDialogBody a,
+#menuDialogBody button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 9px 0;
+    color: #f1ece2;
+    border: 1px solid #9a806677;
+    border-radius: 4px;
+    background: #24201b;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+#menuDialogBody button:hover,
+#menuDialogBody a:hover {
+    background: #47382b;
+}
+#menuDialogBody button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+#menuDialogBody progress {
+    width: 100%;
+    height: 13px;
+    accent-color: #dbb46f;
+}
+#menuDialogBody .download-status {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    min-height: 39px;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+    #siteNav {
+        top: max(5px, env(safe-area-inset-top));
+        right: max(5px, env(safe-area-inset-right));
+        gap: 4px;
+    }
+    #menuToggle {
+        width: 44px;
+        height: 44px;
+    }
+    #siteMenu {
+        max-height: calc(
+            100dvh - max(5px, env(safe-area-inset-top)) -
+                max(5px, env(safe-area-inset-bottom)) - 48px
+        );
+    }
+}
+/* Short landscape: keep every command visible without scrolling when possible. */
+@media (orientation: landscape) and (max-height: 600px) {
+    #siteMenu {
+        width: min(410px, calc(100vw - 20px));
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        column-gap: 4px;
+    }
+    #siteMenu .menu-divider {
+        grid-column: 1/-1;
+    }
+    #siteMenu .menu-item {
+        font-size: 13px;
+        gap: 8px;
+        padding: 8px;
+    }
+    #siteMenu .menu-item img {
+        width: 24px;
+        height: 24px;
+    }
+}
+@keyframes ink-vibration {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    25% {
+        translate: 0.35px -0.35px;
+    }
+    50% {
+        translate: -0.35px 0.25px;
+    }
+    75% {
+        translate: 0.25px 0.35px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #siteMenu .menu-item img {
+        animation: ink-vibration 0.32s steps(1, end) infinite;
+    }
+}
