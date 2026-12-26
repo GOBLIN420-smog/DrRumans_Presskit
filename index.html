@@ -22,6 +22,7 @@
         <link rel="stylesheet" href="css/effects.css" />
         <link rel="stylesheet" href="css/responsive.css" />
         <link rel="stylesheet" href="css/menu.css" />
+        <link rel="stylesheet" href="css/viewers.css" />
     </head>
     <body>
         <main>
@@ -50,8 +51,8 @@
                         </button>
                         <button
                             id="expand"
-                            title="Schermo intero (F)"
-                            aria-label="Schermo intero"
+                            title="Ingrandisci video"
+                            aria-label="Ingrandisci video"
                         >
                             <svg viewBox="0 0 24 24">
                                 <path d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14" />
@@ -170,6 +171,10 @@
                         >
                     </button>
                     <div class="menu-divider"></div>
+                    <button type="button" id="menuLanguage" class="menu-item" data-i18n-aria="language">
+                        <span class="language-symbol" aria-hidden="true">Aa</span>
+                        <span data-i18n="language">Lingua</span>
+                    </button>
                     <button
                         type="button"
                         id="menuSound"
@@ -192,6 +197,44 @@
                     </button>
                 </header>
                 <div id="menuDialogBody"></div>
+            </dialog>
+
+            <!-- Scelta della lingua: i quattro pulsanti accoglieranno le bandiere disegnate. -->
+            <dialog id="languagePicker" aria-labelledby="languageTitle">
+                <header>
+                    <h2 id="languageTitle">LANGUAGE / LINGUA</h2>
+                    <button id="closeLanguage" type="button" data-i18n-aria="close" hidden>
+                        <img class="light" src="art/icons/CLOSE.png" alt="" />
+                    </button>
+                </header>
+                <div class="language-options">
+                    <button type="button" data-language="it" lang="it">Italiano</button>
+                    <button type="button" data-language="en" lang="en">English</button>
+                    <button type="button" data-language="es" lang="es">Español</button>
+                    <button type="button" data-language="ro" lang="ro">Română</button>
+                </div>
+            </dialog>
+
+            <!-- Il player ingrandito non crea un secondo elemento media. -->
+            <dialog id="mediaViewer" aria-labelledby="mediaViewerTitle">
+                <header>
+                    <h2 id="mediaViewerTitle"></h2>
+                    <button id="closeMediaViewer" type="button" aria-label="Chiudi"></button>
+                </header>
+                <div id="viewerVideo" hidden></div>
+                <div id="viewerAudio" hidden>
+                    <img id="viewerDisc" alt="" />
+                    <canvas id="viewerWave" width="840" height="96" aria-hidden="true"></canvas>
+                </div>
+                <div class="viewer-readout"><span id="viewerPlaybackState"></span><span id="viewerTime"></span></div>
+                <input id="viewerSeek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Posizione" />
+                <div class="viewer-transport">
+                    <button type="button" data-command="0"></button>
+                    <button type="button" data-command="1"></button>
+                    <button type="button" data-command="2"></button>
+                    <button type="button" data-command="3"></button>
+                    <button type="button" data-command="4"></button>
+                </div>
             </dialog>
 
             <!-- Avviso per l’orientamento del telefono. -->

@@ -3,6 +3,30 @@
 import { mediaCatalog } from '../config/catalog.js';
 import { select, iconPath, formatTime, clamp, updateRange } from './dom.js';
 import { deckLabels, playlists, videoStatus, sliders, currentItem } from './state.js';
+import { setMarqueeText } from './marquee.js';
+import { t } from './i18n.js';
+
+// Disegna la stessa forma d'onda alla risoluzione di ciascun display.
+export function drawWaveform(context, entry, fraction) {
+    const { width, height } = context.canvas;
+    context.clearRect(0, 0, width, height);
+    if (entry.peaks?.length) {
+        entry.peaks.forEach((amplitude, index) => {
+            const barHeight = Math.max(2, Math.round(amplitude * height * 0.94));
+            const step = width / entry.peaks.length;
+            context.fillStyle = index / entry.peaks.length < fraction ? 'white' : '#8a8a8a';
+            context.fillRect(index * step, (height - barHeight) / 2, Math.max(1, step - 0.5), barHeight);
+        });
+    } else {
+        context.fillStyle = '#777';
+        context.fillRect(0, height * 0.44, width, height * 0.12);
+        context.fillStyle = '#fff';
+        context.fillRect(0, height * 0.38, width * fraction, height * 0.25);
+    }
+    context.fillStyle = '#fff';
+    const marker = Math.max(2, width / 100);
+    context.fillRect(Math.floor(fraction * (width - marker)), 0, marker, height);
+}
 export function renderDeck(deck) {
     const iconState = deck.index * 7 + 3 - (deck.isPlaying ? 1 : 0),
         playButton = deck.buttons[2];
@@ -11,10 +35,10 @@ export function renderDeck(deck) {
         deck.playIcon.src = iconPath(deck.isPlaying ? 'PAUSE' : 'PLAY');
         playButton.classList.toggle('on', deck.isPlaying);
         playButton.title =
-            deckLabels[deck.index] + ' · ' + (deck.isPlaying ? 'Pausa' : 'Riproduci');
+            deckLabels[deck.index] + ' · ' + t(deck.isPlaying ? 'pause' : 'play');
         playButton.setAttribute('aria-label', playButton.title);
     }
-    const status =
+    const statusKey =
         deck.error ||
         (deck.isDragging
             ? 'SEEK'
@@ -31,6 +55,7 @@ export function renderDeck(deck) {
                     : deck.currentTime
                       ? 'PAUSE'
                       : 'READY');
+    const status = t(statusKey);
     const timeLabel = formatTime(deck.currentTime) + ' / ' + formatTime(deck.duration),
         fraction = clamp(deck.currentTime / deck.duration);
     if (deck.index === 1) {
@@ -58,15 +83,20 @@ export function renderDeck(deck) {
             deck.isPlaying && deck.media.readyState >= 2,
         );
         select('#videoHint').textContent = deck.error
-            ? '>' + deck.error
+            ? '> ' + t(deck.error)
             : deck.isPlaying
-              ? 'CARICAMENTO...'
+              ? t('loading')
               : deck.currentTime
-                ? '▶  RIPRENDI'
-                : '▶  RIPRODUCI';
+                ? '▶  ' + t('resume')
+                : '▶  ' + t('play');
     } else {
         deck.led.classList.toggle('on', deck.isPlaying || deck.isDragging);
-        deck.discImage.style.transform = 'rotate(' + deck.currentTime * 90 + 'deg)';
+        const delta = deck.currentTime - deck.jogTime;
+        if (deck.isPlaying && !deck.isDragging && deck.pendingTime === null &&
+            !deck.media.seeking && delta >= 0 && delta < 1.5)
+            deck.jogAngle += delta * 90;
+        deck.jogTime = deck.currentTime;
+        deck.discImage.style.transform = 'rotate(' + deck.jogAngle + 'deg)';
         deck.jog.setAttribute('aria-valuemax', deck.duration);
         updateRange(deck.jog, deck.currentTime, timeLabel);
         const entry = currentItem(deck);
@@ -83,31 +113,13 @@ export function renderDeck(deck) {
             timeLabel,
         ];
         deck.displayFields[0].title = entry.name;
-        fields.forEach((textValue, fieldIndex) => {
+        setMarqueeText(deck.titleWindow, fields[0]);
+        fields.slice(1).forEach((textValue, index) => {
+            const fieldIndex = index + 1;
             if (deck.displayFields[fieldIndex].textContent !== textValue)
                 deck.displayFields[fieldIndex].textContent = textValue;
         });
-        const context = deck.waveformContext;
-        context.clearRect(0, 0, 280, 32);
-        if (entry.peaks?.length) {
-            entry.peaks.forEach((amplitude, index) => {
-                let height = Math.max(2, Math.round(amplitude * 30));
-                context.fillStyle =
-                    index / entry.peaks.length < fraction ? 'white' : '#8a8a8a';
-                context.fillRect(
-                    (index * 280) / entry.peaks.length,
-                    16 - height / 2,
-                    Math.max(1, 280 / entry.peaks.length - 0.4),
-                    height,
-                );
-            });
-        } else {
-            context.fillStyle = '#777';
-            context.fillRect(0, 14, 280, 4);
-            context.fillStyle = '#fff';
-            context.fillRect(0, 12, 280 * fraction, 8);
-        }
-        context.fillStyle = '#fff';
-        context.fillRect(~~(fraction * 276), 0, 3, 32);
+        drawWaveform(deck.waveformContext, entry, fraction);
     }
+    document.dispatchEvent(new CustomEvent('deck-rendered', { detail: { deck, status, timeLabel, fraction } }));
 }

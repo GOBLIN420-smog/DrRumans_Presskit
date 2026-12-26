@@ -1,12 +1,13 @@
 // Audio generale: allinea i tre riproduttori, il pulsante del terminale e il menu.
 import { select, setIcon } from './dom.js';
 import { decks, soundButton, navigationAudio } from './state.js';
+import { t } from './i18n.js';
 
 let audioEnabled = true;
 
 function syncMute() {
     for (const deck of decks) deck.media.muted = !audioEnabled;
-    const label = (audioEnabled ? 'Disattiva' : 'Attiva') + ' audio';
+    const label = t(audioEnabled ? 'mute' : 'unmute');
     const icon = audioEnabled ? 'AUDIO_ON' : 'AUDIO_OFF';
     soundButton.title = label;
     soundButton.setAttribute('aria-label', label);
@@ -40,5 +41,6 @@ export function initializeAudio() {
         syncMute();
     };
     navigationAudio.onclick = () => soundButton.click();
+    document.addEventListener('presskit-language', syncMute);
     syncMute();
 }

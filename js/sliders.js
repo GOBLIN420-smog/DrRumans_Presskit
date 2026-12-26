@@ -4,12 +4,13 @@ import { rig, sliders, videoDeck } from './state.js';
 import { photos, getPhotoIndex, setPhoto } from './gallery.js';
 import { bindDrag, bindSeekKeys } from './interaction.js';
 import { seek, stopMedia, finishSeek } from './playback.js';
+import { t } from './i18n.js';
 
 export function initializeSliders() {
     for (let index = 0; index < 2; index++) {
         const isPhoto = index === 1;
         const y = isPhoto ? 682 : 407;
-        const label = isPhoto ? 'Posizione nella galleria fotografica' : 'Posizione del video';
+        const label = t(isPhoto ? 'photoPosition' : 'videoPosition');
         const slider = place(
             createElement('div', rig, 'slider', {
                 id: isPhoto ? 'style' : 'timeline',
@@ -25,6 +26,10 @@ export function initializeSliders() {
         cap.style.width = ((isPhoto ? 50 : 49) / 408) * 100 + '%';
         cap.style.height = (44 / 68) * 100 + '%';
         configureRange(slider, label, isPhoto ? photos.length - 1 : videoDeck.duration);
+        document.addEventListener('presskit-language', () => {
+            slider.title = t(isPhoto ? 'photoPosition' : 'videoPosition');
+            slider.setAttribute('aria-label', slider.title);
+        });
 
         // La corsa utile va dal 7% al 93% della zona attiva per lasciare spazio al cursore.
         function updateFromPointer(event) {

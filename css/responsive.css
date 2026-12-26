@@ -232,9 +232,6 @@
     #mobileExpand:not([hidden]) {
         display: grid;
     }
-    #expand {
-        display: none;
-    }
 }
 #fullscreenHelp {
     box-sizing: border-box;
@@ -247,10 +244,7 @@
     background: #151410;
     color: #f5eee1;
     box-shadow: 0 12px 40px #000b;
-    font:
-        14px/1.5 Consolas,
-        'Courier New',
-        monospace;
+    font: 14px/1.5 var(--ui-font);
     text-align: left;
 }
 #fullscreenHelp::backdrop {

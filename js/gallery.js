@@ -2,6 +2,7 @@
 import { mediaCatalog } from '../config/catalog.js';
 import { select, createElement, updateRange, setIcon, iconPath } from './dom.js';
 import { sliders } from './state.js';
+import { t } from './i18n.js';
 let photoIndex = 0,
     swipedAt = 0;
 const photoStrip = select('#photoStrip'),
@@ -27,17 +28,17 @@ export function setPhoto(requestedIndex) {
         button.setAttribute(
             'aria-label',
             delta === 0
-                ? 'Apri foto ' + (index + 1) + ' di ' + photos.length
-                : 'Vai alla foto ' + (index + 1),
+                ? t('photoOpen') + ' ' + (index + 1) + ' ' + t('of') + ' ' + photos.length
+                : t('photoGo') + ' ' + (index + 1),
         );
     }
     sliders[1].firstChild.style.left = 7 + (photoIndex / (photos.length - 1)) * 86 + '%';
-    updateRange(sliders[1], photoIndex, 'Foto ' + (photoIndex + 1) + ' di ' + photos.length);
+    updateRange(sliders[1], photoIndex, t('photo') + ' ' + (photoIndex + 1) + ' ' + t('of') + ' ' + photos.length);
     if (photoViewer.open) {
         if (largePhoto.getAttribute('src') !== photo.src) largePhoto.src = photo.src;
-        largePhoto.alt = 'Foto ' + (photoIndex + 1) + ' di Dr. Rumans';
+        largePhoto.alt = t('photo') + ' ' + (photoIndex + 1) + ' – Dr. Rumans';
         select('#viewerCount').textContent =
-            'FOTO ' + String(photoIndex + 1).padStart(2, '0') + ' / ' + photos.length;
+            t('photo').toUpperCase() + ' ' + String(photoIndex + 1).padStart(2, '0') + ' / ' + photos.length;
     }
 }
 function openPhoto() {
@@ -112,6 +113,7 @@ export function initializeGallery() {
         }
     });
     setPhoto(0);
+    document.addEventListener('presskit-language', () => setPhoto(photoIndex));
     for (const [id, g] of Object.entries({
         photoPrev: 'PHOTO_PREVIOUS',
         photoNext: 'PHOTO_NEXT',

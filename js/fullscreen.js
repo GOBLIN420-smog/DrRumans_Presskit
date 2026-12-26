@@ -1,7 +1,7 @@
 // SCHERMO INTERO: usa le API native; su alcuni browser mobili mostra istruzioni alternative.
 import { select, setIcon } from './dom.js';
-const fullscreenButton = select('#expand'),
-    menuFullscreen = select('#mobileExpand'),
+import { t } from './i18n.js';
+const menuFullscreen = select('#mobileExpand'),
     fullscreenHelp = select('#fullscreenHelp');
 const standaloneMedia = matchMedia('(display-mode: standalone)');
 const isStandalone = () =>
@@ -19,9 +19,9 @@ const isAppleMobile =
 function syncFullscreen() {
     const full = !!fullscreenElement();
     const installed = isStandalone() && !full;
-    for (const button of [fullscreenButton, menuFullscreen]) {
+    for (const button of [menuFullscreen]) {
         button.hidden = installed;
-        button.title = full ? 'Esci dallo schermo intero' : 'Schermo intero';
+        button.title = t(full ? 'exitFullscreen' : 'fullscreen');
         button.setAttribute('aria-label', button.title);
         button.setAttribute('aria-pressed', String(full));
         setIcon(button, full ? 'FULLSCREEN_EXIT' : 'FULLSCREEN_ENTER');
@@ -29,25 +29,14 @@ function syncFullscreen() {
 }
 function showFullscreenHelp() {
     if (fullscreenHelp.open) return;
-    select('#fullscreenMessage').textContent = isAppleMobile
-        ? 'Su iPhone e iPad, puoi aprire la console come app, senza le barre di Safari.'
-        : 'Questo browser non permette di entrare direttamente a schermo intero. Prova ad aprire la pagina come app.';
+    select('#fullscreenMessage').textContent = t(isAppleMobile ? 'appleHelp' : 'browserHelp');
     const steps = isAppleMobile
-        ? [
-              'Apri questa pagina in Safari.',
-              'Tocca Condividi, poi Aggiungi alla schermata Home.',
-              'Se compare, abilita Apri come app web; quindi tocca Aggiungi.',
-              'Apri Dr. Rumans dalla schermata Home e ruota il telefono.',
-          ]
-        : [
-              'Apri la pagina nel browser del telefono.',
-              'Dal menu, cerca Installa app o Aggiungi alla schermata Home.',
-              'Apri Dr. Rumans dalla schermata Home.',
-          ];
+        ? ['appleStep1', 'appleStep2', 'appleStep3', 'appleStep4']
+        : ['browserStep1', 'browserStep2', 'browserStep3'];
     select('#fullscreenSteps').replaceChildren(
         ...steps.map((step) => {
             const li = document.createElement('li');
-            li.textContent = step;
+            li.textContent = t(step);
             return li;
         }),
     );
@@ -68,10 +57,11 @@ export async function toggleFullscreen() {
     syncFullscreen();
 }
 export function initializeFullscreen() {
-    fullscreenButton.onclick = menuFullscreen.onclick = toggleFullscreen;
+    menuFullscreen.onclick = toggleFullscreen;
     select('#closeFullscreenHelp').onclick = () => fullscreenHelp.close();
     document.addEventListener('fullscreenchange', syncFullscreen);
     document.addEventListener('webkitfullscreenchange', syncFullscreen);
+    document.addEventListener('presskit-language', syncFullscreen);
     if (standaloneMedia.addEventListener)
         standaloneMedia.addEventListener('change', syncFullscreen);
     syncFullscreen();

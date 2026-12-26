@@ -1,0 +1,92 @@
+/* Superfici provvisorie: sostituibili con le cornici disegnate in Procreate. */
+:root {
+    --panel-background: #151312;
+    --panel-border: #9a806699;
+}
+#languagePicker, #mediaViewer {
+    color: #f1ece2;
+    background: var(--panel-background);
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    box-shadow: 0 14px 45px #000b;
+    padding: 14px;
+    font: 14px/1.35 var(--ui-font);
+    max-height: calc(100dvh - 20px);
+    overflow: auto;
+}
+#languagePicker::backdrop, #mediaViewer::backdrop {
+    background: #080706b5;
+    backdrop-filter: blur(4px);
+}
+#languagePicker { width: min(440px, calc(100vw - 24px)); }
+#languagePicker header, #mediaViewer header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+#languagePicker h2, #mediaViewer h2 {
+    font: 600 clamp(14px, 2.4vw, 19px)/1.2 var(--ui-font);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+#closeLanguage, #closeMediaViewer {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #24201b;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+}
+#closeLanguage img, #closeMediaViewer img { width: 23px; height: 23px; object-fit: contain; }
+.language-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.language-options button, .viewer-transport button {
+    min-height: 48px;
+    background: #24201b;
+    border: 1px solid #9a806677;
+    border-radius: 4px;
+    padding: 8px;
+}
+.language-options button:hover, .language-options button[aria-pressed='true'],
+.viewer-transport button:hover { background: #47382b; }
+.language-symbol {
+    flex: 0 0 25px;
+    text-align: center;
+    font-size: 15px;
+}
+#mediaViewer { width: min(900px, calc(100vw - 24px)); }
+#viewerVideo {
+    position: relative;
+    width: 100%;
+    height: min(57dvh, 500px);
+    background: #090909;
+}
+#viewerVideo #vis { position: absolute; inset: 0; width: 100%; height: 100%; }
+#viewerAudio {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 18px;
+    background: #0b0a09;
+    padding: 12px;
+}
+#viewerDisc { width: min(40vw, 35dvh, 280px); aspect-ratio: 1; object-fit: contain; }
+#viewerWave { width: 100%; height: clamp(24px, 8dvh, 64px); }
+.viewer-readout { display: flex; justify-content: space-between; margin: 10px 0 0; gap: 12px; }
+#viewerSeek { width: 100%; height: 32px; accent-color: #e2c38d; cursor: pointer; margin: 0; }
+.viewer-transport { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.viewer-transport button { display: grid; place-items: center; }
+.viewer-transport .ui-glyph { width: 30px; height: 24px; }
+.viewer-transport [data-command="1"] .ui-glyph,
+.viewer-transport [data-command="3"] .ui-glyph { width: 42px; height: 30px; }
+@media (orientation: landscape) and (max-height: 480px) {
+    #mediaViewer { padding: 8px 12px; }
+    #mediaViewer header { margin-bottom: 5px; }
+    #closeMediaViewer { width: 38px; height: 38px; }
+    #viewerVideo { height: min(48dvh, calc(100dvh - 166px)); }
+    #viewerAudio { grid-template-columns: minmax(70px, 24%) 1fr; align-items: center; padding: 6px; }
+    #viewerDisc { width: min(32dvh, 100%); }
+    .viewer-transport button { min-height: 40px; }
+}

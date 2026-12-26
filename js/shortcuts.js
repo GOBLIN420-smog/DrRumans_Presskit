@@ -10,6 +10,8 @@ export function initializeShortcuts() {
             select('#fullscreenHelp').open ||
             select('#photoViewer').open ||
             select('#menuDialog')?.open ||
+            select('#mediaViewer').open ||
+            select('#languagePicker').open ||
             !select('#siteMenu').hidden ||
             !select('#rotateNotice').hidden ||
             event.altKey ||
@@ -21,7 +23,7 @@ export function initializeShortcuts() {
             soundButton.click();
             return;
         }
-        if (event.code === 'KeyF' && !select('#expand').hidden) {
+        if (event.code === 'KeyF' && !select('#mobileExpand').hidden) {
             toggleFullscreen();
             return;
         }

@@ -1,5 +1,11 @@
 /* Stili comuni: pagina, caratteri, pulsanti e accessibilità. */
 
+:root {
+    /* Sostituire qui con il futuro file WOFF2 disegnato a mano. */
+    --ui-font: Consolas, 'Courier New', monospace;
+    --terminal-tab-font: 'Segoe UI', sans-serif;
+}
+
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -11,7 +17,7 @@ body {
     color: #f5f5f5;
     background: #09090b;
     overflow: hidden;
-    font-family: Consolas, 'Courier New', monospace;
+    font-family: var(--ui-font, Consolas, 'Courier New', monospace);
 }
 main {
     position: fixed;

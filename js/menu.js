@@ -2,6 +2,7 @@
 import { soundButton } from './state.js';
 import { mediaCatalog } from '../config/catalog.js';
 import { archiveEntries, buildArchive } from './archive.js';
+import { t, openLanguagePicker } from './i18n.js';
 
 export function initializeMenu() {
     const get = (id) => document.getElementById(id),
@@ -12,9 +13,14 @@ export function initializeMenu() {
     function openMenu(open) {
         menu.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
+        toggle.setAttribute('aria-label', t(open ? 'menuClose' : 'menuOpen'));
     }
     toggle.onclick = () => openMenu(menu.hidden);
+    document.addEventListener('presskit-language', () => openMenu(!menu.hidden));
+    get('menuLanguage').onclick = () => {
+        openMenu(false);
+        openLanguagePicker();
+    };
     document.addEventListener('pointerdown', (e) => {
         if (!menu.hidden && !get('siteNav').contains(e.target)) openMenu(false);
     });
@@ -58,19 +64,19 @@ export function initializeMenu() {
     get('menuDialogClose').onclick = () => dialog.close();
     dialog.addEventListener('close', () => toggle.focus());
     get('menuInfo').onclick = () => {
-        showPanel('Info');
+        showPanel(t('info'));
         createParagraph('DR. RUMANS // AFTERHOURS');
-        createParagraph('Presskit interattivo. Musica, video e fotografie.');
+        createParagraph(t('infoBody'));
     };
     get('menuBooking').onclick = () => {
-        showPanel('Booking');
-        createParagraph('Contatti booking in aggiornamento.');
+        showPanel(t('booking'));
+        createParagraph(t('bookingBody'));
     };
     get('menuYouTube').onclick = () => {
         showPanel('YouTube');
-        createParagraph('Video con Dr. Rumans.');
-        createLink('Guarda video 01', 'https://youtu.be/yPsk8erU4eY');
-        createLink('Guarda video 02', 'https://youtu.be/NzD_N58gYec');
+        createParagraph(t('youtubeBody'));
+        createLink(t('watchVideo') + ' 01', 'https://youtu.be/yPsk8erU4eY');
+        createLink(t('watchVideo') + ' 02', 'https://youtu.be/NzD_N58gYec');
     };
     for (const a of menu.querySelectorAll('a'))
         a.addEventListener('click', () => openMenu(false));
@@ -84,32 +90,30 @@ export function initializeMenu() {
         onReady = null,
         onFail = null;
     function progressText(state) {
-        return `${state.done}/${state.total} file · ${(state.bytes / 1048576).toFixed(1)} MB`;
+        return `${state.done}/${state.total} ${t('files')} · ${(state.bytes / 1048576).toFixed(1)} MB`;
     }
     function downloadPanel() {
-        showPanel('Download presskit');
-        createParagraph(
-            'Archivio ZIP con foto, video e audio del sito. Circa 250 MB; consigliata una connessione Wi-Fi. Le sessioni lunghe sono organizzate in più parti e playlist.',
-        );
-        const status = createParagraph('Pronto per preparare l’archivio.', 'download-status'),
+        showPanel(t('download'));
+        createParagraph(t('zipIntro'));
+        const status = createParagraph(t('zipReady'), 'download-status'),
             bar = document.createElement('progress');
         bar.max = 1;
         bar.value = 0;
         bar.hidden = true;
-        bar.setAttribute('aria-label', 'Preparazione archivio');
+        bar.setAttribute('aria-label', t('zipProgress'));
         body.append(bar);
-        const start = createPanelButton('Prepara ZIP', prepare),
-            cancel = createPanelButton('Annulla preparazione', () => job?.controller.abort());
+        const start = createPanelButton(t('zipPrepare'), prepare),
+            cancel = createPanelButton(t('zipCancel'), () => job?.controller.abort());
         cancel.hidden = true;
         function ready() {
-            status.textContent = `Archivio pronto · ${(archive.size / 1048576).toFixed(1)} MB`;
+            status.textContent = `${t('zipDone')} · ${(archive.size / 1048576).toFixed(1)} MB`;
             bar.hidden = true;
             start.hidden = true;
             cancel.hidden = true;
             const a = document.createElement('a');
             a.href = archiveUrl;
             a.download = 'drrumans-presskit.zip';
-            a.textContent = 'Scarica ZIP';
+            a.textContent = t('zipDownload');
             body.append(a);
             a.focus();
         }
@@ -123,8 +127,8 @@ export function initializeMenu() {
         onFail = (error) => {
             status.textContent =
                 error.name === 'AbortError'
-                    ? 'Preparazione annullata.'
-                    : 'Download non completato. Riprova con una connessione stabile.';
+                    ? t('zipAborted')
+                    : t('zipError');
             bar.hidden = true;
             start.disabled = false;
             cancel.hidden = true;
@@ -144,7 +148,7 @@ export function initializeMenu() {
             job = { controller, state: null };
             start.disabled = true;
             cancel.hidden = false;
-            status.textContent = 'Avvio preparazione…';
+            status.textContent = t('zipStart');
             try {
                 archive = await buildArchive(archiveEntries(mediaCatalog), {
                     signal: controller.signal,
@@ -155,11 +159,11 @@ export function initializeMenu() {
                 });
                 archiveUrl = URL.createObjectURL(archive);
                 job = null;
-                if (dialog.open && get('menuDialogTitle').textContent === 'Download presskit')
+                if (dialog.open && get('menuDialogTitle').textContent === t('download'))
                     onReady?.();
             } catch (e) {
                 job = null;
-                if (dialog.open && get('menuDialogTitle').textContent === 'Download presskit')
+                if (dialog.open && get('menuDialogTitle').textContent === t('download'))
                     onFail?.(e);
             }
         }

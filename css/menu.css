@@ -96,10 +96,7 @@
     border-radius: 4px;
     color: #eee9df;
     text-decoration: none;
-    font:
-        14px/1.2 Consolas,
-        'Courier New',
-        monospace;
+    font: 14px/1.2 var(--ui-font);
     box-shadow: none;
     cursor: pointer;
     flex-shrink: 0;
@@ -156,10 +153,7 @@ main:has(#rotateNotice:not([hidden])) #siteNav {
     border: 1px solid #9a806699;
     border-radius: 9px;
     box-shadow: 0 14px 45px #000b;
-    font:
-        14px/1.5 Consolas,
-        'Courier New',
-        monospace;
+    font: 14px/1.5 var(--ui-font);
     overflow: auto;
     user-select: text;
     -webkit-user-select: text;
@@ -178,10 +172,7 @@ main:has(#rotateNotice:not([hidden])) #siteNav {
 }
 #menuDialog h2 {
     margin: 0;
-    font:
-        600 19px/1.2 Consolas,
-        'Courier New',
-        monospace;
+    font: 600 19px/1.2 var(--ui-font);
 }
 #menuDialogClose {
     display: grid;

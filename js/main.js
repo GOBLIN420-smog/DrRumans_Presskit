@@ -13,6 +13,8 @@ import { bindMediaEvents, loadSource, pause } from './playback.js';
 import { handleTransport } from './interaction.js';
 import { renderDeck } from './render.js';
 import { initializeMenu } from './menu.js';
+import { initializeMediaViewer } from './media-viewer.js';
+import { initializeLanguage } from './i18n.js';
 
 fitDisplay(select('#term'), 'V');
 fitDisplay(select('#styles'), 'P');
@@ -28,6 +30,9 @@ decks.forEach(renderDeck);
 initializeViewport();
 initializeShortcuts();
 initializeMenu();
+initializeMediaViewer();
+document.addEventListener('presskit-language', () => decks.forEach(renderDeck));
+initializeLanguage();
 
 // Ferma la riproduzione quando la scheda non è più visibile.
 document.addEventListener('visibilitychange', () => {

@@ -183,6 +183,7 @@ function applyPendingSeek(deck) {
 export function play(deck) {
     if (deck.currentTime >= deck.duration - 0.01) {
         deck.currentTime = 0;
+        deck.jogTime = 0;
         deck.pendingTime = 0;
         cancelSeek(deck);
     }
@@ -203,6 +204,7 @@ export function pause(deck) {
 // Seek: il tempo voluto resta nello stato finché il browser non lo conferma.
 export function seek(deck, position) {
     deck.currentTime = clamp(position, 0, deck.duration);
+    deck.jogTime = deck.currentTime;
     deck.pendingTime = deck.currentTime;
     deck.error = '';
     cancelSeek(deck);
@@ -226,6 +228,7 @@ export function selectTrack(deck, nextIndex) {
     deck.trackIndex = (nextIndex + list.length) % list.length;
     deck.duration = currentItem(deck).duration;
     deck.currentTime = 0;
+    deck.jogTime = 0;
     deck.pendingTime = 0;
     deck.isPlaying = wasPlaying;
     loadSource(deck);

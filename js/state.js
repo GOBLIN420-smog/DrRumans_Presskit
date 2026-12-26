@@ -18,6 +18,8 @@ export const decks = deckIds.map((id, index) => ({
     index,
     trackIndex: 0,
     currentTime: 0,
+    jogAngle: 0,
+    jogTime: 0,
     isPlaying: false,
     duration: playlists[index][0].duration,
     segmentOffset: 0,
