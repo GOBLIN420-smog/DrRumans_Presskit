@@ -67,15 +67,10 @@ export function renderDeck(deck) {
             mediaCatalog.videos.length +
             ' ' +
             entry.name;
-        if (deck.lastDisplayText !== text + '|' + status + timeLabel) {
-            deck.lastDisplayText = text + '|' + status + timeLabel;
-            videoStatus.replaceChildren();
-            let titleElement = document.createElement('span'),
-                statusElement = document.createElement('span');
-            titleElement.textContent = text;
-            statusElement.textContent = status + ' ' + timeLabel;
-            videoStatus.append(titleElement, statusElement);
-        }
+        setMarqueeText(videoStatus.querySelector('.track-window'), text);
+        const videoTime = videoStatus.querySelector('.video-time');
+        const videoLabel = status + ' ' + timeLabel;
+        if (videoTime.textContent !== videoLabel) videoTime.textContent = videoLabel;
         sliders[0].firstChild.style.left = 7 + fraction * 86 + '%';
         sliders[0].setAttribute('aria-valuemax', deck.duration);
         updateRange(sliders[0], deck.currentTime, timeLabel);

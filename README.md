@@ -8,16 +8,18 @@ Afterhours presents the artist's music, live sets, videos and photography throug
 
 ## Features
 
-- Two independent audio decks with track selection, time seeking, rotating jog wheels and waveform displays.
-- Central video player with transport controls and a draggable timeline.
+- Two independent audio decks with track selection, time seeking, rotating jog wheels, waveform displays and continuously scrolling track titles.
+- Central video player with transport controls and a draggable timeline, plus expanded audio and video players.
 - Interactive photo gallery with full-size image viewing.
+- Original hand-drawn typography, interface frames and language flags created in Procreate.
+- Interface available in Italian, English, Spanish and Romanian, with saved language selection.
 - Artist information, booking panel and external platform links.
 - Client-side ZIP generation for the downloadable press kit.
 - Responsive, landscape-oriented layout with mouse, touch and keyboard controls.
 
 ## Technical overview
 
-The application is a static website built with HTML5, CSS and vanilla JavaScript (ES modules). Raster assets created in Procreate form the console's visual layers. Native browser media APIs handle playback, while JavaScript synchronizes the interface, transport state and visual feedback.
+The application is a static website built with HTML5, CSS and vanilla JavaScript (ES modules). Raster assets created in Procreate form the console's visual layers. The original lettering is embedded as a TrueType font; the drawn interface frames are independently styled in CSS. Native browser media APIs handle playback, while JavaScript synchronizes the interface, transport state and visual feedback.
 
 No framework, package installation, backend or build step is required. The site is deployed using GitHub Pages.
 

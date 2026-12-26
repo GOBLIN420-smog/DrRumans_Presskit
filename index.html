@@ -15,14 +15,15 @@
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Dr. Rumans" />
 
-        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/base.css?v=ink2" />
         <link rel="stylesheet" href="css/console.css" />
-        <link rel="stylesheet" href="css/displays.css" />
+        <link rel="stylesheet" href="css/displays.css?v=ink3" />
         <link rel="stylesheet" href="css/gallery.css" />
         <link rel="stylesheet" href="css/effects.css" />
         <link rel="stylesheet" href="css/responsive.css" />
-        <link rel="stylesheet" href="css/menu.css" />
+        <link rel="stylesheet" href="css/menu.css?v=ink2" />
         <link rel="stylesheet" href="css/viewers.css" />
+        <link rel="stylesheet" href="css/drawn-ui.css?v=ink2" />
     </head>
     <body>
         <main>
@@ -76,7 +77,10 @@
                             ></span>
                         </button>
                     </div>
-                    <div id="status" class="flex"></div>
+                    <div id="status" class="flex">
+                        <div class="track-window"><span class="track-title"></span></div>
+                        <span class="video-time"></span>
+                    </div>
                 </div>
                 <!-- Miniature e galleria fotografica. -->
                 <div class="screen" id="styles" aria-label="Galleria fotografica">
@@ -199,7 +203,7 @@
                 <div id="menuDialogBody"></div>
             </dialog>
 
-            <!-- Scelta della lingua: i quattro pulsanti accoglieranno le bandiere disegnate. -->
+            <!-- Scelta della lingua: bandiere originali disegnate in Procreate. -->
             <dialog id="languagePicker" aria-labelledby="languageTitle">
                 <header>
                     <h2 id="languageTitle">LANGUAGE / LINGUA</h2>
@@ -208,10 +212,22 @@
                     </button>
                 </header>
                 <div class="language-options">
-                    <button type="button" data-language="it" lang="it">Italiano</button>
-                    <button type="button" data-language="en" lang="en">English</button>
-                    <button type="button" data-language="es" lang="es">Español</button>
-                    <button type="button" data-language="ro" lang="ro">Română</button>
+                    <button type="button" data-language="it" lang="it">
+                        <img src="art/drawn-ui/LANG_IT.png" alt="" />
+                        <span>Italiano</span>
+                    </button>
+                    <button type="button" data-language="en" lang="en">
+                        <img src="art/drawn-ui/LANG_EN.png" alt="" />
+                        <span>English</span>
+                    </button>
+                    <button type="button" data-language="es" lang="es">
+                        <img src="art/drawn-ui/LANG_ES.png" alt="" />
+                        <span>Español</span>
+                    </button>
+                    <button type="button" data-language="ro" lang="ro">
+                        <img src="art/drawn-ui/LANG_RO.png" alt="" />
+                        <span>Română</span>
+                    </button>
                 </div>
             </dialog>
 
@@ -277,6 +293,14 @@
             </dialog>
         </main>
 
-        <script type="module" src="js/main.js"></script>
+        <!-- Versione dei moduli modificati: impedisce al browser di mescolare
+             il vecchio script dei titoli con il nuovo CSS. -->
+        <script type="importmap">
+            {"imports": {
+                "./js/marquee.js": "./js/marquee.js?v=ink2",
+                "./js/render.js": "./js/render.js?v=ink2"
+            }}
+        </script>
+        <script type="module" src="js/main.js?v=ink2"></script>
     </body>
 </html>

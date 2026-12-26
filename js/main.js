@@ -15,8 +15,10 @@ import { renderDeck } from './render.js';
 import { initializeMenu } from './menu.js';
 import { initializeMediaViewer } from './media-viewer.js';
 import { initializeLanguage } from './i18n.js';
+import { initMarquee } from './marquee.js';
 
 fitDisplay(select('#term'), 'V');
+initMarquee(select('#status .track-window'));
 fitDisplay(select('#styles'), 'P');
 initializeAudio();
 initializeFullscreen();

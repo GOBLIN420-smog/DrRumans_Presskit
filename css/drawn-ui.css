@@ -1,0 +1,175 @@
+/* AFTERHOURS - original hand-drawn type and borders from the Procreate PSDs.
+   The PNGs contain only the strokes; CSS supplies the removable glass surface. */
+@font-face {
+    font-family: "Rumans Hand";
+    src: url("../art/fonts/RumansHand-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --glass: rgba(15, 13, 12, 0.79);
+    --glass-backdrop: rgba(8, 7, 6, 0.50);
+    --glass-blur: 10px;
+    --ink: #e8dcc7;
+    --ink-hover: rgba(232, 220, 199, 0.13);
+}
+
+/* The centre of each nine-slice border stays transparent. Corner marks retain
+   their proportions even when the drawer becomes a wide mobile menu. */
+#siteMenu,
+#menuDialog,
+#languagePicker,
+#mediaViewer,
+#photoViewer,
+#fullscreenHelp {
+    background: var(--glass);
+    border: 20px solid transparent;
+    border-radius: 0;
+    border-image-slice: 150;
+    border-image-repeat: stretch;
+    background-clip: padding-box;
+    color: var(--ink);
+    box-shadow: 0 15px 44px #0009;
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    font-family: "Rumans Hand", Consolas, monospace;
+    font-weight: 400;
+    font-synthesis: none;
+    scrollbar-width: thin;
+    scrollbar-color: #8c7d68 #181512;
+}
+#siteMenu { border-image-source: url("../art/drawn-ui/PANEL_MENU.png"); padding: 3px; }
+#menuDialog { border-image-source: url("../art/drawn-ui/PANEL_INFO.png"); padding: 8px; font-size: 20px; }
+#languagePicker { border-image-source: url("../art/drawn-ui/PANEL_LANGUAGE.png"); width: min(515px, calc(100vw - 24px)); padding: 8px; }
+#mediaViewer, #photoViewer { border-image-source: url("../art/drawn-ui/PANEL_MEDIA.png"); padding: 6px; }
+#fullscreenHelp { border-image-source: url("../art/drawn-ui/PANEL_HELP.png"); padding: 12px; font-size: 17px; }
+#menuDialog::backdrop,
+#languagePicker::backdrop,
+#mediaViewer::backdrop,
+#photoViewer::backdrop,
+#fullscreenHelp::backdrop {
+    background: var(--glass-backdrop);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+/* Each type of UI control uses its own hand-drawn nine-slice frame. */
+#siteMenu .menu-item,
+#menuDialogBody a,
+#menuDialogBody button,
+.language-options button,
+.viewer-transport button,
+#closeFullscreenHelp {
+    border: 7px solid transparent;
+    border-image-slice: 55;
+    border-image-repeat: stretch;
+    border-image-source: url("../art/drawn-ui/UI_BUTTON.png");
+    border-radius: 0;
+    background: transparent;
+    background-clip: padding-box;
+    color: var(--ink);
+    font-weight: 400;
+    min-height: 44px;
+}
+#siteMenu .menu-item {
+    border-image-source: url("../art/drawn-ui/UI_ROW.png");
+    font-family: "Rumans Hand", Consolas, monospace;
+    font-size: 19px;
+    line-height: 1.2;
+    gap: 8px;
+    padding: 2px 6px;
+}
+#siteMenu .menu-item span,
+#siteMenu .dynamic-label::after {
+    font-family: "Rumans Hand", Consolas, monospace;
+    font-weight: 400;
+}
+#siteMenu .menu-item:hover,
+#siteMenu .menu-item:active,
+#menuDialogBody a:hover,
+#menuDialogBody button:hover,
+.language-options button:hover,
+.language-options button[aria-pressed='true'],
+.viewer-transport button:hover,
+#closeFullscreenHelp:hover {
+    background: var(--ink-hover);
+    background-clip: padding-box;
+    color: #fff;
+}
+#menuToggle, #menuDialogClose, #closeLanguage, #closeMediaViewer,
+#closePhoto, #largePrev, #largeNext {
+    border: 6px solid transparent;
+    border-image: url("../art/drawn-ui/UI_SQUARE.png") 85 stretch;
+    background: var(--glass);
+    background-clip: padding-box;
+    border-radius: 0;
+    color: var(--ink);
+}
+#menuDialog header { border-bottom: 0; }
+#menuDialog h2, #languagePicker h2, #mediaViewer h2, #fullscreenHelp h2 {
+    font-size: clamp(19px, 3vw, 25px);
+    font-weight: 400;
+}
+#menuDialogBody p { line-height: 1.4; }
+#menuDialogBody .download-status { font-size: 16px; }
+#languagePicker header { justify-content: center; position: relative; }
+#languagePicker header:has(#closeLanguage:not([hidden])) { justify-content: space-between; }
+.language-options { gap: 8px; }
+.language-options button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    gap: 3px;
+    font-size: 19px;
+    border-image-source: url("../art/drawn-ui/UI_SQUARE.png");
+    border-image-slice: 85;
+}
+.language-options img { width: clamp(46px, 12vw, 84px); height: clamp(46px, 12vw, 84px); object-fit: contain; }
+.viewer-readout {
+    font-size: 16px;
+    border: 5px solid transparent;
+    border-image: url("../art/drawn-ui/UI_STATUS.png") 48 stretch;
+    padding: 2px 5px;
+}
+#viewerHead { font-size: 16px; font-weight: 400; }
+.viewer-transport button { padding: 1px; }
+#viewerVideo { height: min(53dvh, 500px); }
+
+/* Keep the original painted glass and frame; no extra graphic borders on
+   the three console displays. The drawn borders remain on the menu/dialogs. */
+#term .tab { font-size: 0.98cqw; }
+#videoHint, #status, .photo-num { font-size: 0.98cqw; }
+.photo-num { font-size: 0.82cqw; }
+.side.fitted-screen { font-size: 1.25cqw; }
+.side .track-title, .deck-status, .side .flex { font-weight: 400; }
+#rotateNotice h1 { font-weight: 400; }
+#rotateNotice p { font-size: 17px; }
+#continuePortrait { font-size: 16px; }
+
+/* Keep the complete language selection and transport controls usable in
+   short landscape browser windows. */
+@media (orientation: landscape) and (max-height: 600px) {
+    #siteMenu { border-width: 13px; }
+    #siteMenu .menu-item { font-size: 16px; padding: 0 4px; min-height: 40px; }
+    #languagePicker, #mediaViewer, #photoViewer, #fullscreenHelp, #menuDialog { border-width: 15px; }
+    #languagePicker { width: min(570px, calc(100vw - 24px)); }
+    .language-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .language-options button { padding: 4px 0; font-size: 16px; }
+    .language-options img { width: 58px; height: 58px; }
+    #mediaViewer { padding: 3px; }
+    #mediaViewer header { margin-bottom: 3px; }
+    #viewerVideo { height: min(44dvh, max(64px, calc(100dvh - 236px))); }
+    .viewer-transport button { min-height: 36px; }
+    .viewer-readout { margin-top: 3px; }
+    #photoViewer { padding: 3px; }
+}
+
+/* Slight stroke reinforcement keeps the textured letters readable at screen size. */
+.side.fitted-screen, #status, #videoHint, #siteMenu, #menuDialog,
+#languagePicker, #mediaViewer, #photoViewer, #fullscreenHelp {
+    -webkit-text-stroke: 0.12px currentColor;
+}

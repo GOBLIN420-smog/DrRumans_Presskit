@@ -127,13 +127,8 @@
     white-space: nowrap;
     overflow: hidden;
 }
-#status span:first-child {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-#status span:last-child {
+#status > .track-window { min-width: 0; }
+#status > span:last-child {
     flex-shrink: 0;
 }
 .side .flex {
@@ -152,18 +147,33 @@
     border-left: 1px solid #ffffff36;
 }
 .side, #term .tab { cursor: pointer; }
-.track-title {
+.track-rail {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: var(--marquee-gap, 18px);
+}
+.track-title, .track-copy {
     display: block;
+    flex: none;
     width: max-content;
     white-space: nowrap;
 }
-.track-window.scrolling .track-title {
-    animation: title-scroll var(--marquee-duration) linear infinite;
+.track-copy[hidden] { display: none; }
+.track-window.scrolling .track-rail {
+    animation: title-scroll var(--marquee-duration, 8s) linear infinite;
+    will-change: transform;
 }
 @keyframes title-scroll {
-    0%, 15% { transform: translateX(0); }
-    48%, 65% { transform: translateX(var(--marquee-distance)); }
-    98%, 100% { transform: translateX(0); }
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--marquee-distance)); }
+}
+/* Lo scorrimento serve a rendere leggibile il titolo per intero, non è un
+   effetto decorativo. Resta attivo anche con la riduzione del movimento. */
+@media (prefers-reduced-motion: reduce) {
+    .track-window.scrolling .track-rail {
+        animation: title-scroll var(--marquee-duration, 8s) linear infinite !important;
+    }
 }
 .media-expand {
     flex: 0 0 1.65cqw;

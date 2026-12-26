@@ -1,9 +1,8 @@
 /* Stili comuni: pagina, caratteri, pulsanti e accessibilità. */
 
 :root {
-    /* Sostituire qui con il futuro file WOFF2 disegnato a mano. */
-    --ui-font: Consolas, 'Courier New', monospace;
-    --terminal-tab-font: 'Segoe UI', sans-serif;
+    --ui-font: "Rumans Hand", Consolas, "Courier New", monospace;
+    --terminal-tab-font: var(--ui-font);
 }
 
 * {
